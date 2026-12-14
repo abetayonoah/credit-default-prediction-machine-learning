@@ -1,4 +1,3 @@
-
 # 💳 Credit Default Prediction Using Machine Learning
 
 ![Python](https://img.shields.io/badge/Python-Data%20Analytics-blue)
@@ -21,8 +20,8 @@ The project combines Python, SQL, Tableau, statistical hypothesis testing, and m
 
 - Identify customers with a higher probability of credit default.
 - Understand the relationship between repayment behavior and default risk.
-- Compare demographic and behavioral predictors.
-- Evaluate Logistic Regression and Random Forest classification models.
+- Compare demographic, behavioral, and credit-related predictors.
+- Develop and evaluate predictive classification models.
 - Support data-driven credit risk monitoring and lending decisions.
 - Minimize the risk of failing to identify potential defaulters.
 
@@ -36,10 +35,10 @@ The project combines Python, SQL, Tableau, statistical hypothesis testing, and m
 | Non-Default Customers | 23,364 |
 | Default Customers | 6,636 |
 | Default Rate | 22.12% |
-| Random Forest Accuracy | 81% |
-| Random Forest ROC-AUC | 0.76 |
 | Logistic Regression Accuracy | 73% |
 | Logistic Regression ROC-AUC | 0.74 |
+| Full-Feature Model Recall | 62% |
+| Behavior + Credit Model Recall | 61% |
 
 ---
 
@@ -54,6 +53,7 @@ The project combines Python, SQL, Tableau, statistical hypothesis testing, and m
 | Classification Models | Logistic Regression, Random Forest |
 | Statistical Analysis | Independent t-tests, Chi-square tests |
 | Development Environment | Jupyter Notebook |
+| Version Control | Git, GitHub |
 
 ---
 
@@ -95,13 +95,13 @@ flowchart TD
     B --> C[Exploratory Data Analysis]
     C --> D[SQL Analysis]
     C --> E[Statistical Hypothesis Testing]
-    D --> F[Feature Preparation]
-    E --> F
-    F --> G[Logistic Regression]
-    F --> H[Random Forest]
-    G --> I[Model Evaluation]
-    H --> I
+    C --> F[Tableau Visualization]
+    D --> G[Feature Preparation]
+    E --> G
+    G --> H[Predictive Modeling]
+    H --> I[Model Evaluation]
     I --> J[Business Recommendations]
+    F --> J
 ```
 
 ---
@@ -117,6 +117,46 @@ The exploratory analysis focused on:
 - Historical repayment behavior.
 - Bill and payment amount patterns.
 - Relationships between financial variables and credit default.
+
+### 1. Credit Default Distribution
+
+![Credit Default Distribution](default-distribution.png)
+
+The dataset contains a substantially higher proportion of non-defaulting customers, making class imbalance an important consideration during model development.
+
+### 2. Credit Limit Distribution
+
+![Credit Limit Distribution](credit-limit-distribution.png)
+
+Analysis of credit limit distributions across defaulting and non-defaulting customers to investigate the relationship between credit exposure and default risk.
+
+### 3. Default Rate by Age Group
+
+![Default Rate by Age](default-rate-by-age.png)
+
+Exploration of differences in default risk across customer age groups.
+
+### 4. Default Rate by Education Level
+
+![Default Rate by Education](default-rate-by-education.png)
+
+Analysis of the relationship between educational background and credit default rates.
+
+### 5. Correlation Analysis
+
+![Correlation Heatmap](correlation-heatmap.png)
+
+Correlation analysis was used to explore relationships among financial variables, credit limits, repayment behavior, and default status.
+
+---
+
+## 📊 Tableau Business Intelligence Dashboard
+
+![Tableau Dashboard](tableau-dashboard.png)
+
+The Tableau dashboard communicates credit risk patterns, customer characteristics, and financial behavior through visual analytics.
+
+It complements the Python and SQL analysis by presenting findings in a format accessible to business stakeholders.
 
 ---
 
@@ -162,47 +202,74 @@ The modeling process included:
 - Class balancing.
 - Classification performance evaluation.
 
+Three feature configurations were evaluated:
+
+- All available predictive features.
+- Demographic features only.
+- Behavioral and credit-related features.
+
 ### 2. Random Forest
 
-Random Forest was implemented as a comparison model to capture nonlinear relationships and interactions between customer characteristics.
+Random Forest was explored as a comparison model to capture nonlinear relationships and interactions between customer characteristics.
 
-The model also supported feature importance analysis.
+The quantitative results presented below focus on the Logistic Regression configurations documented in the project report.
 
 ---
 
 ## 📈 Model Performance
 
-| Model | Accuracy | ROC-AUC |
-|---|---:|---:|
-| Logistic Regression | 73% | 0.74 |
-| Random Forest | 81% | 0.76 |
+### Logistic Regression Model Comparison
 
-### Evaluation Metrics
+![Model Performance Comparison](model-performance-comparison.png)
 
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- ROC-AUC
-- Confusion Matrix
+| Feature Configuration | Accuracy | Precision | Recall | F1-Score | ROC-AUC |
+|---|---:|---:|---:|---:|---:|
+| All Features | 73% | 43% | 62% | 51% | 0.74 |
+| Demographics Only | 54% | 24% | 50% | 32% | 0.54 |
+| Behavior + Credit | 73% | 43% | 61% | 50% | 0.74 |
 
 ### Model Selection
 
-Although Random Forest achieved higher accuracy and ROC-AUC, Logistic Regression was preferred for the proposed business application because of its stronger recall for identifying potential defaulters.
+The Behavior + Credit Logistic Regression model was recommended because it achieved comparable predictive performance to the full-feature model while using fewer predictors.
 
-In credit risk management, failing to identify a high-risk customer can have significant financial consequences.
+The results demonstrate that repayment behavior and credit-related information provide substantially greater predictive value than demographic characteristics alone.
 
-Logistic Regression also provides greater interpretability, which is valuable when explaining credit risk predictions to business stakeholders.
+Although the model achieved 73% accuracy, the imbalanced dataset makes accuracy alone insufficient for evaluating its effectiveness.
+
+Recall, precision, ROC-AUC, and the financial consequences of classification errors are particularly important in credit risk management.
+
+### Confusion Matrix
+
+![Confusion Matrix](behavior-credit-confusion-matrix.png)
+
+The confusion matrix evaluates the model's ability to distinguish between defaulting and non-defaulting customers.
+
+False negatives are particularly important because they represent potentially high-risk customers who were not identified by the model.
+
+### ROC Curve
+
+![ROC Curve](behavior-credit-roc-curve.png)
+
+The Behavior + Credit model achieved a ROC-AUC of 0.74, indicating useful discriminatory ability between defaulting and non-defaulting customers.
+
+### Feature Importance
+
+![Feature Importance](feature-importance.png)
+
+Analysis of Logistic Regression coefficients provides insights into the relative predictive contributions of financial and behavioral variables.
+
+Recent repayment behavior emerged as an important indicator of credit default risk.
 
 ---
 
 ## 💡 Key Findings
 
-- Recent repayment behavior was the strongest predictor of credit default.
-- Demographic variables alone provided limited predictive performance.
-- Behavioral and credit-related variables contributed the most predictive value.
-- Random Forest achieved the highest overall accuracy and ROC-AUC among the evaluated models.
-- Logistic Regression provided a favorable balance between interpretability and default detection.
+- Recent repayment behavior was among the strongest predictors of credit default.
+- Demographic variables alone provided limited predictive performance, achieving a ROC-AUC of 0.54.
+- Behavioral and credit-related variables achieved a ROC-AUC of 0.74.
+- The Behavior + Credit model achieved comparable performance to the full-feature model using fewer predictors.
+- Logistic Regression provided an interpretable approach to identifying potentially high-risk customers.
+- Class imbalance emphasizes the importance of evaluating performance beyond accuracy.
 
 ---
 
@@ -228,6 +295,8 @@ The analytical framework demonstrates how financial institutions could use machi
 - Potential reduction in credit default losses.
 - Improved financial risk monitoring.
 
+The project demonstrates how statistical analysis, predictive modeling, and business intelligence can be combined to support financial decision-making.
+
 ---
 
 ## 📂 Project Notebooks
@@ -243,8 +312,22 @@ The analytical framework demonstrates how financial institutions could use machi
 
 - The dataset represents customers from a specific historical banking environment.
 - Class imbalance may influence classification performance.
+- The model's precision and recall indicate that classification errors remain an important consideration.
 - Model performance should be validated on more recent and independent datasets before operational use.
 - Additional fairness, regulatory, and business-cost assessments would be required before deployment.
+- The project represents an academic analytical solution rather than a production-ready credit scoring system.
+
+---
+
+## 🚀 Future Improvements
+
+- Perform additional hyperparameter optimization.
+- Investigate alternative class imbalance handling techniques.
+- Optimize classification thresholds based on business costs.
+- Evaluate model calibration and probability estimates.
+- Conduct fairness assessments across demographic groups.
+- Develop an interactive credit risk prediction application.
+- Validate the models using independent financial datasets.
 
 ---
 
