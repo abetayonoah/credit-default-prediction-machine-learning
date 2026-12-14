@@ -1,37 +1,184 @@
-# Credit Default Prediction Using Machine Learning (Python)
 
-## Project Overview
-This project focuses on predicting credit card default risk using a real-world dataset from a Taiwanese bank. The objective was to identify the demographic, behavioral, and credit-related factors most strongly associated with default and to develop predictive models that support better credit risk management.
+# 💳 Credit Default Prediction Using Machine Learning
 
-## Project Structure
+![Python](https://img.shields.io/badge/Python-Data%20Analytics-blue)
+![SQL](https://img.shields.io/badge/SQL-Data%20Analysis-orange)
+![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Classification-green)
+![Tableau](https://img.shields.io/badge/Tableau-Visualization-blueviolet)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-Predictive%20Modeling-orange)
 
-The analysis is organized into two main notebooks:
+## 📌 Project Overview
 
-- **[Exploratory Data Analysis](notebooks/01_credit_default_eda.ipynb)** — Data quality checks, descriptive statistics, class imbalance analysis, demographic analysis, and exploratory visualizations.
-- **[Predictive Modeling](notebooks/02_credit_default_modeling.ipynb)** — Statistical analysis, feature preparation, Logistic Regression and Random Forest modeling, model evaluation, and feature importance analysis.
+This project applies statistical analysis and machine learning to predict credit card default risk using historical financial and behavioral data from 30,000 Taiwanese credit card clients.
 
-## Tools & Technologies
+The objective is to identify the key drivers of credit default, evaluate predictive classification models, and translate analytical findings into actionable recommendations for financial risk management.
 
-**Programming & Data Analysis**
-- Python
-- Pandas
-- NumPy
+The project combines Python, SQL, Tableau, statistical hypothesis testing, and machine learning to address a practical financial analytics problem.
 
-**Data Visualization**
-- Matplotlib
-- Seaborn
+---
 
-**Machine Learning**
-- Scikit-learn
-- Logistic Regression
-- Random Forest
+## 🎯 Business Objectives
 
-**Statistical Analysis**
-- Independent t-tests
-- Chi-square tests
-- Descriptive statistics
+- Identify customers with a higher probability of credit default.
+- Understand the relationship between repayment behavior and default risk.
+- Compare demographic and behavioral predictors.
+- Evaluate Logistic Regression and Random Forest classification models.
+- Support data-driven credit risk monitoring and lending decisions.
+- Minimize the risk of failing to identify potential defaulters.
 
-**Model Evaluation**
+---
+
+## 📊 Project Highlights
+
+| Metric | Result |
+|---|---:|
+| Total Customers Analyzed | 30,000 |
+| Non-Default Customers | 23,364 |
+| Default Customers | 6,636 |
+| Default Rate | 22.12% |
+| Random Forest Accuracy | 81% |
+| Random Forest ROC-AUC | 0.76 |
+| Logistic Regression Accuracy | 73% |
+| Logistic Regression ROC-AUC | 0.74 |
+
+---
+
+## 🛠️ Tools & Technologies
+
+| Category | Technologies |
+|---|---|
+| Programming | Python, SQL |
+| Data Analysis | Pandas, NumPy |
+| Data Visualization | Matplotlib, Seaborn, Tableau |
+| Machine Learning | Scikit-learn |
+| Classification Models | Logistic Regression, Random Forest |
+| Statistical Analysis | Independent t-tests, Chi-square tests |
+| Development Environment | Jupyter Notebook |
+
+---
+
+## 📁 Dataset
+
+The project uses the **Default of Credit Card Clients** dataset from the UCI Machine Learning Repository.
+
+**Dataset Source:** [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients)
+
+The dataset contains 30,000 credit card clients with demographic, financial, and repayment information.
+
+### Feature Categories
+
+| Category | Description |
+|---|---|
+| Demographics | Age, gender, education, marital status |
+| Credit Information | Credit limit |
+| Repayment History | Historical payment status |
+| Bill Statements | Monthly outstanding bill amounts |
+| Previous Payments | Historical payment amounts |
+| Target Variable | Default payment in the following month |
+
+### Target Distribution
+
+| Class | Customers | Percentage |
+|---|---:|---:|
+| Non-Default | 23,364 | 77.88% |
+| Default | 6,636 | 22.12% |
+
+The imbalanced target distribution highlights the importance of evaluating models beyond accuracy, particularly through recall, precision, F1-score, and ROC-AUC.
+
+---
+
+## 🔄 Analytical Workflow
+
+```mermaid
+flowchart TD
+    A[Data Collection] --> B[Data Cleaning and Preprocessing]
+    B --> C[Exploratory Data Analysis]
+    C --> D[SQL Analysis]
+    C --> E[Statistical Hypothesis Testing]
+    D --> F[Feature Preparation]
+    E --> F
+    F --> G[Logistic Regression]
+    F --> H[Random Forest]
+    G --> I[Model Evaluation]
+    H --> I
+    I --> J[Business Recommendations]
+```
+
+---
+
+## 🔍 Exploratory Data Analysis
+
+The exploratory analysis focused on:
+
+- Data quality assessment.
+- Target class distribution.
+- Customer demographic characteristics.
+- Credit limit distribution.
+- Historical repayment behavior.
+- Bill and payment amount patterns.
+- Relationships between financial variables and credit default.
+
+---
+
+## 📐 Statistical Hypothesis Testing
+
+Statistical tests were conducted to investigate relationships between customer characteristics and default risk.
+
+### Independent t-tests
+
+Used to examine differences in continuous variables, including:
+
+- Credit limits.
+- Bill amounts.
+- Previous payment amounts.
+
+### Chi-square Tests
+
+Used to evaluate associations between categorical variables and credit default, including:
+
+- Gender.
+- Education.
+- Marital status.
+
+### Statistical Findings
+
+- Higher credit limits were associated with lower default risk.
+- Historical late payments were strongly associated with default.
+- Demographic variables showed statistical significance but provided less predictive value than behavioral variables.
+
+---
+
+## 🤖 Machine Learning Models
+
+### 1. Logistic Regression
+
+Logistic Regression was implemented as an interpretable binary classification model.
+
+The modeling process included:
+
+- Feature preparation.
+- 70/30 train-test split.
+- Feature scaling.
+- Class balancing.
+- Classification performance evaluation.
+
+### 2. Random Forest
+
+Random Forest was implemented as a comparison model to capture nonlinear relationships and interactions between customer characteristics.
+
+The model also supported feature importance analysis.
+
+---
+
+## 📈 Model Performance
+
+| Model | Accuracy | ROC-AUC |
+|---|---:|---:|
+| Logistic Regression | 73% | 0.74 |
+| Random Forest | 81% | 0.76 |
+
+### Evaluation Metrics
+
 - Accuracy
 - Precision
 - Recall
@@ -39,89 +186,101 @@ The analysis is organized into two main notebooks:
 - ROC-AUC
 - Confusion Matrix
 
-## Dataset
+### Model Selection
 
-The project uses the **Default of Credit Card Clients** dataset from the UCI Machine Learning Repository. The dataset contains **30,000 credit card clients** and information about their demographic characteristics, credit limits, repayment history, bill statements, and previous payments.
+Although Random Forest achieved higher accuracy and ROC-AUC, Logistic Regression was preferred for the proposed business application because of its stronger recall for identifying potential defaulters.
 
-The main feature groups include:
+In credit risk management, failing to identify a high-risk customer can have significant financial consequences.
 
-- **Demographics:** Sex, education, marital status, and age
-- **Credit Information:** Credit limit (`LIMIT_BAL`)
-- **Repayment History:** Payment status variables (`PAY_0` to `PAY_6`)
-- **Bill Statements:** Monthly bill amounts (`BILL_AMT1` to `BILL_AMT6`)
-- **Previous Payments:** Monthly payment amounts (`PAY_AMT1` to `PAY_AMT6`)
-- **Target Variable:** Whether the client defaulted on the following month's payment
+Logistic Regression also provides greater interpretability, which is valuable when explaining credit risk predictions to business stakeholders.
 
-The target variable is imbalanced:
+---
 
-- **Non-default:** 23,364 clients (77.88%)
-- **Default:** 6,636 clients (22.12%)
+## 💡 Key Findings
 
-This class imbalance was considered during model development and evaluation, particularly when comparing accuracy, precision, recall, F1-score, and ROC-AUC.
+- Recent repayment behavior was the strongest predictor of credit default.
+- Demographic variables alone provided limited predictive performance.
+- Behavioral and credit-related variables contributed the most predictive value.
+- Random Forest achieved the highest overall accuracy and ROC-AUC among the evaluated models.
+- Logistic Regression provided a favorable balance between interpretability and default detection.
 
-## Project Objectives
-- Identify the key factors influencing credit card default risk
-- Compare the predictive value of demographic variables versus payment behavior
-- Build and evaluate machine learning models for default classification
-- Translate predictive results into actionable business recommendations
+---
 
-## Methodology
-The project workflow included:
+## 💼 Business Recommendations
 
-1. Data collection and preprocessing
-2. Exploratory data analysis
-3. SQL-based exploratory queries
-4. Statistical hypothesis testing using t-tests and chi-square tests
-5. Data visualization in Python and Tableau
-6. Model building with Logistic Regression and Random Forest
-7. Model evaluation using classification metrics
+- Prioritize repayment history when assessing customer credit risk.
+- Develop early-warning indicators for customers with repeated late payments.
+- Use predictive risk scores to support proactive customer monitoring.
+- Evaluate classification thresholds based on the financial costs of missed defaults and false positives.
+- Avoid relying exclusively on demographic characteristics for lending decisions.
+- Assess model fairness and performance across customer groups before operational use.
 
-## Statistical Testing
-The project used:
+---
 
-- **t-tests** for continuous variables such as credit limit, bill amounts, and payment amounts
-- **chi-square tests** for categorical variables such as education, marriage, and gender
+## 🏦 Potential Business Impact
 
-Results showed that:
-- Higher credit limits were associated with lower default risk
-- Late payment indicators (PAY_0–PAY_6) had a very strong relationship with default
-- Demographic variables were statistically significant, but less predictive than behavioral variables
+The analytical framework demonstrates how financial institutions could use machine learning to support:
 
-## Models Built
+- Credit risk assessment.
+- Early identification of high-risk customers.
+- Proactive customer engagement.
+- Data-driven lending decisions.
+- Potential reduction in credit default losses.
+- Improved financial risk monitoring.
 
-### Logistic Regression
-Used for interpretability and binary default classification.  
-The model was trained using a 70/30 train-test split with feature scaling and class balancing.
+---
 
-### Random Forest
-Used as a comparison model to capture nonlinear relationships and feature interactions.
+## 📂 Project Notebooks
 
-## Model Evaluation
-The report shows that:
+| Notebook | Description |
+|---|---|
+| [01 - Exploratory Data Analysis](notebooks/01_credit_default_eda.ipynb) | Data quality checks, descriptive statistics, class imbalance, and exploratory visualizations |
+| [02 - Predictive Modeling](notebooks/02_credit_default_modeling.ipynb) | Statistical testing, feature preparation, classification models, and performance evaluation |
 
-- Logistic Regression with all features achieved **Accuracy = 0.73** and **ROC-AUC = 0.74**
-- Random Forest achieved **Accuracy = 0.81** and **ROC-AUC = 0.76**
-- Logistic Regression was selected for deployment because it had better recall for identifying risky customers, which better matched the business objective of minimizing missed defaults
+---
 
-## Key Insights
-- Recent payment behavior was the strongest predictor of default
-- Demographic variables alone performed poorly in prediction
-- Behavioral and credit-related features provided the most predictive power
-- Logistic Regression offered a good balance of interpretability and risk detection
+## ⚠️ Project Limitations
 
-## Business Impact
-This project demonstrates how machine learning can support financial institutions by:
+- The dataset represents customers from a specific historical banking environment.
+- Class imbalance may influence classification performance.
+- Model performance should be validated on more recent and independent datasets before operational use.
+- Additional fairness, regulatory, and business-cost assessments would be required before deployment.
 
-- Identifying high-risk customers earlier
-- Improving credit risk monitoring
-- Supporting data-driven lending decisions
-- Reducing potential losses from default
+---
 
-## Contribution
-This project was completed as part of a group assignment. My contributions included:
+## 👨‍💻 My Contributions
 
-- Sourcing and proposing the dataset
-- Developing the introduction, research questions, hypotheses, and methodology section
-- Contributing to Python-based preprocessing, statistical testing, and model building
-- Assisting with Logistic Regression and Random Forest implementation
-- Supporting report writing and refinement
+This project was completed as a collaborative academic assignment.
+
+My individual contributions included:
+
+- Sourcing and proposing the credit default dataset.
+- Developing the research questions, hypotheses, and methodology.
+- Contributing to Python-based data preprocessing.
+- Participating in statistical hypothesis testing.
+- Assisting with Logistic Regression and Random Forest implementation.
+- Contributing to model evaluation and interpretation.
+- Supporting report development and refinement.
+
+---
+
+## 🎓 Academic Context
+
+Completed as part of the Master of Data Analytics (MDA) program at the University of Niagara Falls Canada.
+
+---
+
+## 👤 Author
+
+**Abe Tayo Noah**
+
+Master of Data Analytics (MDA)
+
+Data Analytics | Business Intelligence | Machine Learning
+
+- [GitHub](https://github.com/abetayonoah)
+- [LinkedIn](https://www.linkedin.com/in/tayo-abe-4b0ab4389/)
+
+---
+
+⭐ Feel free to explore this project and connect with me to discuss data analytics, machine learning, and financial risk management.
